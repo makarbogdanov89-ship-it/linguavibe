@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinguaVibe — Библиотека</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">LinguaVibe · Библиотека</div>
+      <div style="display: flex; gap: 8px; align-items: center;">
+  <a href="index.html" class="btn btn-speak" style="text-decoration: none;">← На главную</a>
+  <button id="theme-toggle" class="btn btn-speak" onclick="toggleTheme()" style="padding: 6px 12px; font-size: 16px;" title="Сменить тему">☀️</button>
+</div>
+    </header>
+
+    <main>
+      <section class="box">
+        <h3>📖 Учебники и материалы</h3>
+        <p style="color: var(--muted); line-height: 1.5; margin-bottom: 16px;">
+          Выбери учебник или открой PDF-файл, который уже есть на компьютере.
+          Для книг, защищённых авторским правом, ищи официальные страницы и легальные ознакомительные материалы.
+        </p>
+
+        <button
+          class="btn btn-primary"
+          type="button"
+          onclick="document.getElementById('pdf-upload').click()"
+        >📂 Открыть PDF-учебник с компьютера</button>
+        <input
+          type="file"
+          id="pdf-upload"
+          accept=".pdf,application/pdf"
+          onchange="openLocalPdf(event)"
+          hidden
+        />
+      </section>
+
+      <div id="books-grid" class="grid-2"></div>
+
+      <section id="pdf-viewer-box" class="box" style="display: none;">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px;">
+          <h3 id="pdf-title" style="margin: 0;">PDF-учебник</h3>
+          <button class="btn btn-speak" type="button" onclick="closePdfViewer()">Закрыть</button>
+        </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px;">
+      <input id="lib-word-input" type="text" placeholder="Впиши слово из учебника..." style="flex: 1; min-width: 180px;" />
+      <button class="btn btn-primary" type="button" onclick="translateLibWord()">Перевести</button>
+      <button class="btn btn-speak" type="button" onclick="speakLibWord()">🔊</button>
+      <span id="lib-trans-result" aria-live="polite"></span>
+      <button class="btn btn-speak" type="button" onclick="saveLibWord()">+ В карточки</button>
+    </div>
+
+    <iframe
+      id="pdf-frame"
+      title="Просмотр PDF"
+      style="width: 100%; height: 650px; border: 1px solid var(--border); border-radius: 12px;"
+    ></iframe>
+
+      </section>
+    </main>
+  </div>
+
+  <script src="library.js"></script>
+  <script src="theme.js"></script>
+</body>
+</html>

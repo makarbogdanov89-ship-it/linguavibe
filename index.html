@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinguaVibe — Платформа для английского</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">LinguaVibe · Pro</div>
+      <div class="stats">
+        <span class="badge badge-green">Знаю: <b id="known-count">0</b></span>
+        <span class="badge badge-red">Учить: <b id="unknown-count">0</b></span>
+        <a href="library.html" class="btn btn-speak" style="text-decoration: none;">📚 Библиотека</a>
+        <button id="theme-toggle" class="btn btn-speak" onclick="toggleTheme()" style="padding: 6px 12px; font-size: 16px;" title="Сменить тему">☀️</button>
+
+      </div>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('cards', this)">🗂 Карточки</button>
+      <button class="tab-btn" onclick="switchTab('reader', this)">📖 Умная читалка</button>
+      <button class="tab-btn" onclick="switchTab('vocab', this)">📚 Мой словарь (<span id="total-words">0</span>)</button>
+      <button class="tab-btn" onclick="switchTab('trainer', this)">🎮 Тренировка</button>
+      <button class="tab-btn" onclick="switchTab('grammar', this)">📘 Грамматика</button>
+    </div>
+
+    <div id="tab-cards" class="tab-content active">
+      <div class="perspective" onclick="flipCard()">
+        <div id="card-inner" class="card-inner">
+          <div class="card-face">
+            <div class="hint">Нажми на карточку, чтобы перевернуть</div>
+            <div id="word-en" class="word-title">Loading...</div>
+            <button class="btn btn-speak" onclick="speakWord(event)">🔊 Озвучить</button>
+          </div>
+          <div class="card-face card-back">
+            <div id="word-ru" class="word-trans">Перевод</div>
+            <div id="word-example" class="word-ex">"Example sentence"</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="btn btn-no" onclick="answerCard(false)">❌ Не помню</button>
+        <button class="btn btn-yes" onclick="answerCard(true)">✅ Знаю</button>
+      </div>
+
+      <div class="box">
+        <h3>+ Добавить новое слово</h3>
+        <div class="grid-2">
+          <input id="input-en" type="text" placeholder="Слово (например: Achievement)" />
+          <input id="input-ru" type="text" placeholder="Перевод (например: Достижение)" />
+        </div>
+        <input id="input-ex" type="text" placeholder="Пример предложения" style="margin-bottom: 14px;" />
+        <button class="btn btn-primary" onclick="addWord()">Сохранить в словарь</button>
+      </div>
+    </div>
+
+    <div id="tab-reader" class="tab-content">
+      <div class="box">
+        <h3>📖 Вставь любой английский текст</h3>
+
+        <button
+          class="btn btn-speak"
+          type="button"
+          onclick="document.getElementById('book-file-input').click()"
+          style="margin-bottom: 12px;"
+        >📂 Загрузить книгу (.txt / .fb2)</button>
+        <input
+          type="file"
+          id="book-file-input"
+          accept=".txt,.fb2"
+          onchange="loadBookFile(event)"
+          hidden
+        />
+
+        <textarea id="reader-input">Consistency is crucial when learning a new language. Nevertheless, many people postpone their practice because they feel exhausted at the end of the day.</textarea>
+        <button class="btn btn-primary" onclick="loadTextToReader()">Загрузить текст для чтения</button>
+        <div id="reader-output" class="reader-area"></div>
+
+        <div id="translator-popup" class="translator-popup">
+          <div>
+            <div style="font-size: 13px; color: var(--muted);">Выбранное слово:</div>
+            <div style="font-size: 20px; font-weight: 700;">
+              <span id="sel-word" style="color: #818cf8;"></span> —
+              <span id="sel-trans" style="color: #38bdf8;">перевод...</span>
+            </div>
+            <div id="sel-sentence-trans" style="font-size: 14px; color: #94a3b8; margin-top: 6px;"></div>
+          </div>
+
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button class="btn btn-speak" onclick="speakSelected()">🔊</button>
+            <button class="btn btn-primary" style="width: auto; padding: 10px 16px;" onclick="saveSelectedWord()">+ В карточки</button>
+            <button class="btn btn-speak" onclick="translateSentence()">🌐 Перевести предложение</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-vocab" class="tab-content">
+      <div class="box">
+        <h3>📚 Все слова в твоей базе</h3>
+
+        <div class="vocab-actions">
+          <button class="btn btn-export" onclick="exportVocab()">📥 Скачать словарь (.json)</button>
+          <button class="btn btn-import" onclick="document.getElementById('import-file').click()">📤 Загрузить (.json)</button>
+          <input
+            type="file"
+            id="import-file"
+            accept=".json"
+            onchange="importVocab(event)"
+            hidden
+          />
+        </div>
+
+        <div id="vocab-list"></div>
+      </div>
+    </div>
+
+      <div id="tab-trainer" class="tab-content">
+    <div class="trainer-modes">
+      <button class="btn btn-primary" onclick="startQuiz()">⚡ Спринт-квиз</button>
+      <button class="btn btn-speak" onclick="startBuilder()">🧩 Конструктор фраз</button>
+    </div>
+    <div id="trainer-area" class="box"></div>
+  </div>
+
+  <div id="tab-grammar" class="tab-content">
+    <div id="grammar-topics" style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px;"></div>
+    <div id="grammar-content" class="box"></div>
+  </div>
+
+
+  <script src="app.js"></script>
+  <script src="trainer.js"></script>
+  <script src="reader.js"></script>
+  <script src="grammar.js"></script>
+  <script src="theme.js"></script>
+</body>
+</html>
