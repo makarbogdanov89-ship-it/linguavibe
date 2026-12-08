@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LinguaVibe — Платформа для английского</title>
   <link rel="stylesheet" href="style.css" />
+    <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#6366f1" />
 </head>
 <body>
   <div class="container">
@@ -119,10 +121,12 @@
       </div>
     </div>
 
-      <div id="tab-trainer" class="tab-content">
+    <div id="tab-trainer" class="tab-content">
     <div class="trainer-modes">
       <button class="btn btn-primary" onclick="startQuiz()">⚡ Спринт-квиз</button>
       <button class="btn btn-speak" onclick="startBuilder()">🧩 Конструктор фраз</button>
+      <button class="btn btn-speak" onclick="startListening()">🎧 Аудирование</button>
+      <button class="btn btn-primary" onclick="startBlitz()">⏱️ Блиц 60с</button>
     </div>
     <div id="trainer-area" class="box"></div>
   </div>
@@ -132,11 +136,19 @@
     <div id="grammar-content" class="box"></div>
   </div>
 
-
   <script src="app.js"></script>
+  <script src="sounds.js"></script>
   <script src="trainer.js"></script>
+  <script src="modes.js"></script>
   <script src="reader.js"></script>
   <script src="grammar.js"></script>
   <script src="theme.js"></script>
+  <script src="stats.js"></script>
+    <script>
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    navigator.serviceWorker.register('./sw.js');
+  }
+</script>
+
 </body>
 </html>

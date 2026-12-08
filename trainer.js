@@ -41,29 +41,27 @@ function startQuiz() {
     button.textContent = option.text;
 
     button.addEventListener("click", () => {
-      if (answered) return;
-      answered = true;
+  if (answered) return;
 
-      optionsList.querySelectorAll(".quiz-option").forEach(item => {
-        item.disabled = true;
-      });
-
-      if (option.correct) {
-        button.classList.add("correct");
-        answerWord.weight = Math.max(1, Number(answerWord.weight) - 1 || 1);
-      } else {
-        button.classList.add("wrong");
-        answerWord.weight = Math.min(10, (Number(answerWord.weight) || 3) + 2);
-
-        const correctButton = [...optionsList.children].find(
-          item => item.textContent === answerWord.ru
-        );
-        if (correctButton) correctButton.classList.add("correct");
-      }
-
-      saveToStorage();
-      window.setTimeout(startQuiz, 1000);
+  if (option.correct) {
+    answered = true;
+    AppSounds.playSuccess();
+    optionsList.querySelectorAll(".quiz-option").forEach(item => {
+      item.disabled = true;
     });
+    button.classList.add("correct");
+    answerWord.weight = Math.max(1, Number(answerWord.weight) - 1);
+    saveToStorage();
+    window.setTimeout(startQuiz, 1000);
+  } else {
+    AppSounds.playError();
+    button.disabled = true;
+    button.classList.add("wrong");
+    answerWord.weight = Math.min(10, (Number(answerWord.weight) || 3) + 2);
+    saveToStorage();
+  }
+});
+
 
     optionsList.appendChild(button);
   });

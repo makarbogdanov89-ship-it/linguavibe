@@ -204,7 +204,106 @@ const grammarTopics = [
         answer: 0
       }
     ]
-  }
+  },
+  {
+  title: "Present Simple vs Present Continuous",
+  rule: "Present Simple — то, что происходит вообще, регулярно, всегда: 'I drink coffee every morning'. Present Continuous — то, что происходит прямо сейчас или в этот период: 'I am drinking coffee now'. Формулы: Present Simple → I/you/we/they + глагол; he/she/it + глагол+s. Present Continuous → am/is/are + глагол+ing. Слова-подсказки: always, usually, every day — Simple; now, at the moment, right now — Continuous.",
+  examples: [
+    { en: "She works in a bank.", ru: "Она работает в банке (вообще, это её работа)." },
+    { en: "She is working now.", ru: "Она сейчас работает (прямо в этот момент)." },
+    { en: "It often rains here in autumn.", ru: "Здесь часто идёт дождь осенью (регулярно)." },
+    { en: "Look! It is raining.", ru: "Смотри! Идёт дождь (прямо сейчас)." }
+  ],
+  questions: [
+    {
+      question: "I ___ to music every evening.",
+      options: ["listen", "am listening", "listens"],
+      answer: 0
+    },
+    {
+      question: "Be quiet! The baby ___ sleeping.",
+      options: ["is", "are", "does"],
+      answer: 0
+    },
+    {
+      question: "He ___ football on Sundays. Выберите правильную форму.",
+      options: ["play", "plays", "is playing"],
+      answer: 1
+    },
+    {
+      question: "«Смотри, идёт снег» — как правильно?",
+      options: ["Look! It snows.", "Look! It is snowing.", "Look! It does snow."],
+      answer: 1
+    }
+  ]
+},
+
+{
+  title: "Past Simple",
+  rule: "Past Simple — действие в прошлом, которое уже закончилось: 'I watched a film yesterday'. Формула: подлежащее + глагол в 2-й форме (V2) для всех лиц. Правильные глаголы получают -ed: work → worked. Неправильные меняются целиком: go → went, see → saw. Вопросы и отрицания — через did: 'Did you see it?', 'I didn't see it', причём основной глагол возвращается в первую форму. Слова-подсказки: yesterday, last week, in 2010, two days ago.",
+  examples: [
+    { en: "We visited our grandma last weekend.", ru: "Мы навестили бабушку на прошлых выходных." },
+    { en: "I didn't sleep well yesterday.", ru: "Я плохо спал вчера (отрицание через didn't + первый глагол)." },
+    { en: "Did you call him?", ru: "Ты ему позвонил?" },
+    { en: "She went to London in 2019.", ru: "Она ездила в Лондон в 2019 году (go → went)." }
+  ],
+  questions: [
+    {
+      question: "I ___ my keys yesterday.",
+      options: ["lose", "lost", "losed"],
+      answer: 1
+    },
+    {
+      question: "___ you ___ the film last night?",
+      options: ["Did… watch", "Did… watched", "Do… watch"],
+      answer: 0
+    },
+    {
+      question: "She ___ answer my message.",
+      options: ["didn't", "doesn't", "wasn't"],
+      answer: 0
+    },
+    {
+      question: "They ___ to the beach two days ago.",
+      options: ["goed", "went", "go"],
+      answer: 1
+    }
+  ]
+},
+
+{
+  title: "Articles: a / an / the / нулевой",
+  rule: "A/An — ставим перед исчисляемым предметом в единственном числе, когда слушатель слышит о нём впервые: 'I saw a dog'. An — если слово начинается на гласный звук: an apple, an hour. The — когда предмет уже известен или единственный в своём роде: 'The dog was friendly', 'the sun'. Нулевой артикль — перед именами, городами, странами, едой (завтрак/обед) и словами во множественном числе «вообще»: 'I like cats'.",
+  examples: [
+    { en: "I bought a book.", ru: "Я купил книгу (какую-то, одну из многих)." },
+    { en: "The book was great.", ru: "Книга была отличная (та самая, о которой речь)." },
+    { en: "She is an engineer.", ru: "Она инженер (профессия с an)." },
+    { en: "Paris is beautiful.", ru: "Париж красив (города — без артикля)." }
+  ],
+  questions: [
+    {
+      question: "It is ___ orange.",
+      options: ["a", "an", "the"],
+      answer: 1
+    },
+    {
+      question: "I met a man yesterday. ___ man was very tall.",
+      options: ["A", "An", "The"],
+      answer: 2
+    },
+    {
+      question: "___ Everest is the highest mountain.",
+      options: ["The", "A", "— (ничего)"],
+      answer: 2
+    },
+    {
+      question: "My sister plays ___ piano beautifully.",
+      options: ["a", "the", "— (ничего)"],
+      answer: 1
+    }
+  ]
+}
+
 ];
 
 function initGrammar() {
@@ -321,8 +420,10 @@ function renderGrammarTopic(topicIndex) {
         });
 
         if (optionIndex === question.answer) {
+          AppSounds.playSuccess();
           optionButton.classList.add("correct");
         } else {
+          AppSounds.playError();
           optionButton.classList.add("wrong");
           options.children[question.answer].classList.add("correct");
         }

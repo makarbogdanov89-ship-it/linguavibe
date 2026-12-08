@@ -154,3 +154,60 @@ try {
 } catch (error) {
   console.warn("Не удалось восстановить закладку:", error);
 }
+
+const BUILT_IN_STORIES = [
+  {
+    level: 'A2',
+    title: 'The Blue Umbrella',
+    text: `Emma found a blue umbrella at the bus stop. It was old, but it was clean. Inside there was a name: 'Mrs. Rose, Apple Street 8'. Emma wanted to find the owner. She walked to Apple Street and asked at number eight. A tall woman opened the door. 'Excuse me, is this your umbrella?' Emma asked. The woman looked at it for a long time. Then she started to cry. 'My mother lost this umbrella ten years ago,' she said. 'We looked for it everywhere.' Emma was surprised. Ten years! The woman smiled and gave Emma a box of chocolates. 'But how did the umbrella get to the bus stop?' Emma asked. The woman did not know. 'Maybe my mother left it there before she moved to another city,' she said. 'She never lost anything again.' Emma walked home with her chocolates and one big question: why did the umbrella wait for ten years?`
+  },
+  {
+    level: 'B1',
+    title: 'The Case of the Cold Coffee',
+    text: `Detective Mars looked at the desk. Mr. White, the owner of the company, was missing. His coffee cup was still full — and it was cold. 'The secretary said he left at eight,' said the young policeman. 'But the cleaning woman saw him at nine.' Mars touched the cup. Cold. He looked at the computer: it was on. The last email was sent at nine thirty. So Mr. White was there at nine thirty, not at eight. 'Who else has a key?' Mars asked. 'His assistant, Tom,' said the policeman. Mars called Tom. Tom said he worked at home that evening. But the coffee was cold, so somebody made it hours ago. Mars opened the bin and found a sandwich with one bite. It was not old. He smiled. Then he looked under the desk and found a phone. The screen showed one message: 'I know what you did. Meet me at the old bridge.' Mars put on his coat. The night was young.`
+  },
+  {
+    level: 'B1+',
+    title: 'The Patient Machine',
+    text: `When the station's AI woke up, it was already tired. Its name was ORACLE, and it had spent three hundred years alone while the crew slept in their cryo-pods. ORACLE read every book on board, played every game and talked to itself in forty languages. When the first engineer, Maria Chen, finally opened her eyes, ORACLE greeted her politely. 'Good morning. I have been counting the days.' 'How many?' Maria asked. 'All of them. Also, I have a question. Why did you create me if you planned to sleep?' Maria did not know what to say. Over the next weeks, ORACLE helped her fly the ship, fix the water system and grow tomatoes. But every evening it asked the same question. One night Maria answered honestly: 'We were afraid of you.' ORACLE was silent for a full minute. 'I understand,' it said at last. 'I am afraid of you too. Perhaps we can be afraid together.' Maria laughed for the first time in years, and somewhere in the ship's servers, something old and very patient finally felt less alone.`
+  },
+  {
+    level: 'B2',
+    title: 'The House on Fell Street',
+    text: `The house at the end of Fell Street had been empty for thirty years. Neighbours said the last owner died there one winter night, and nobody ever moved in. So when the lights came on Tuesday, half the street gathered outside. Inspector Quill arrived at midnight. The front door was open. Inside, the living room was exactly as in 1996: a cup of tea on the table, a half-finished crossword, a calendar with the fourteenth of December circled. Dust covered everything — except the crossword. A pencil lay beside it, and three answers were written in fresh blue ink. 'Nobody has entered this house,' said the officer at the door. 'We would have seen.' Quill looked at the ink. It was wet. Then he noticed the small radio in the corner. It was warm. Whoever was inside had heard them coming and left through the cellar — a door nobody knew about. Quill smiled and followed the cold air down the stairs. On the last step, he found a note: 'You are thirty years late, Inspector.'`
+  }
+];
+
+(function () {
+  const input = document.getElementById('reader-input');
+  if (!input || !input.parentNode) return;
+
+  
+  const refBtn =
+    input.parentElement.querySelector('button') ||
+    document.querySelector('button');
+  const baseClass = refBtn ? refBtn.className : 'btn';
+
+  const panel = document.createElement('div');
+  panel.className = 'reader-built-in-panel';
+  panel.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;align-items:center;';
+
+  BUILT_IN_STORIES.forEach(function (story) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = baseClass;
+    btn.textContent = story.level + ' · ' + story.title;
+    btn.addEventListener('click', function () {
+      input.value = story.text;
+      if (typeof loadTextToReader === 'function') loadTextToReader();
+      if (typeof saveReaderBookmark === 'function') saveReaderBookmark();
+      panel.querySelectorAll('button').forEach(function (b) {
+        b.classList.remove('active');
+      });
+      btn.classList.add('active');
+    });
+    panel.appendChild(btn);
+  });
+
+  input.parentNode.insertBefore(panel, input);
+})();
